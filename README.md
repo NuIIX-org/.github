@@ -13,8 +13,8 @@ This repository serves as the **Layer 0** global configuration and **Layer 2** r
 | **Layer 1** | [`NuIIX-org/template-flutter-app`](https://github.com/NuIIX-org/template-flutter-app) | Flutter / Dart Clean Architecture template (`flutter analyze`, `dart format`, `release-please`) |
 | **Layer 1** | [`NuIIX-org/template-cpp-systems`](https://github.com/NuIIX-org/template-cpp-systems) | C++20/23 CMake + Ninja + GoogleTest + `.clang-format` / `.clang-tidy` template |
 | **Layer 1** | [`NuIIX-org/template-base-research`](https://github.com/NuIIX-org/template-base-research) | Lightweight R&D, scripts, parsers, and documentation template |
-| **Layer 2** | `.github/labels.yml` & `.github/workflows/` | Canonical 29-label taxonomy and reusable workflows (`pr_compliance.yml`, `milestone_closer.yml`, `sync_labels.yml`) |
-| **Layer 3** | `scripts/new-repo.ps1` & `bootstrap.yml` | Automated repo creation, label/milestone initialization, merge rules, and `main` protection |
+| **Layer 2** | `.github/labels.yml` & `.github/workflows/` | Canonical 29-label taxonomy and reusable workflows (`pr_compliance.yml`, `milestone_closer.yml`, `sync_labels.yml`, `route_runner.yml`) |
+| **Layer 3** | `scripts/new-repo.ps1`, `bootstrap.yml`, `runner/` | Automated repo creation, label/milestone initialization, merge rules, `main` protection, and ephemeral Docker Self-Hosted Runner |
 
 ---
 
@@ -36,6 +36,16 @@ uses: NuIIX-org/.github/.github/workflows/milestone_closer.yml@main
 # .github/workflows/sync_labels.yml
 uses: NuIIX-org/.github/.github/workflows/sync_labels.yml@main
 ```
+
+```yaml
+# Smart routing: self-hosted when private, NuIIX author, non-fork & online; else ubuntu-latest
+route-runner:
+  uses: NuIIX-org/.github/.github/workflows/route_runner.yml@main
+  secrets:
+    RUNNER_READ_TOKEN: ${{ secrets.RUNNER_READ_TOKEN || secrets.REPO_ADMIN_TOKEN }}
+```
+
+See [runner/README.md](runner/README.md) for the ephemeral Docker + `dind` (+ GPU) runner setup.
 
 ---
 

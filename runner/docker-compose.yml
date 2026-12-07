@@ -1,0 +1,46 @@
+services:
+  dind:
+    image: docker:27-dind
+    privileged: true
+    environment:
+      DOCKER_TLS_CERTDIR: /certs
+    volumes:
+      - dind-certs-ca:/certs/ca
+      - dind-certs-client:/certs/client
+      - dind-storage:/var/lib/docker
+    restart: unless-stopped
+    networks:
+      - runner-net
+
+  runner:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - dind
+    env_file:
+      - .env
+    environment:
+      DOCKER_HOST: tcp://dind:2376
+      DOCKER_TLS_VERIFY: "1"
+      DOCKER_CERT_PATH: /certs/client
+    volumes:
+      - dind-certs-client:/certs/client:ro
+      - toolcache:/opt/hostedtoolcache
+      - uv-cache:/home/runner/.cache/uv
+      - pip-cache:/home/runner/.cache/pip
+    restart: unless-stopped
+    networks:
+      - runner-net
+
+volumes:
+  dind-certs-ca:
+  dind-certs-client:
+  dind-storage:
+  toolcache:
+  uv-cache:
+  pip-cache:
+
+networks:
+  runner-net:
+    driver: bridge

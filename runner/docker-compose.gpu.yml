@@ -1,0 +1,11 @@
+services:
+  runner:
+    environment:
+      RUNNER_LABELS: linux,x64,docker,gpu
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
