@@ -10,7 +10,9 @@ services:
       - dind-storage:/var/lib/docker
     restart: unless-stopped
     networks:
-      - runner-net
+      runner-net:
+        aliases:
+          - docker
 
   runner:
     build:
@@ -21,7 +23,7 @@ services:
     env_file:
       - .env
     environment:
-      DOCKER_HOST: tcp://dind:2376
+      DOCKER_HOST: tcp://docker:2376
       DOCKER_TLS_VERIFY: "1"
       DOCKER_CERT_PATH: /certs/client
     volumes:

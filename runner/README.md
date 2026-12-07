@@ -8,7 +8,7 @@ Isolated, single-job (`--ephemeral`) Docker + Docker-in-Docker (`dind`) GitHub A
 
 1. **Ephemeral Isolation (`--ephemeral` + `docker:dind`):**
    - Each container instance handles **exactly 1 job**, then exits so Docker recreates a clean container (`_work` is discarded; only `/opt/hostedtoolcache`, `uv`, and `pip` caches persist in named volumes).
-   - Docker builds inside CI jobs talk to an isolated `dind` TLS sidecar (`tcp://dind:2376`), never mounting the host `/var/run/docker.sock`.
+   - Docker builds inside CI jobs talk to an isolated `dind` TLS sidecar (`tcp://docker:2376`), never mounting the host `/var/run/docker.sock`.
 2. **Platform Enforcement (`NuIIX-org` Runner Group):**
    - `NuIIX-org` Runner Group `Default` has `allows_public_repositories: false`. Switching a repo from **Private -> Public** physically blocks fork PRs from reaching self-hosted runners even if a fork modifies workflow YAML.
 3. **Smart Routing (`route_runner.yml`):**
