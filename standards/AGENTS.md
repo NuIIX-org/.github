@@ -18,6 +18,10 @@ This document defines universal rules and project-specific invariants for AI cod
 4. **Verification Gate (Mandatory Before Completion):**
    - Never leave `TODO` stubs or unimplemented branches.
    - Run all project linters, formatters, static type-checkers, and test suites after the final edit and confirm exit code `0`.
+5. **BYOK & Dynamic Provider Model Sync (Mandatory When Using External Providers):**
+   - Whenever the project follows the **BYOK (Bring Your Own Key)** pattern or integrates external AI/LLM/API providers, implement **automatic model discovery and synchronization**.
+   - Before/during application load (pre-load before entering interactive state, and whenever provider keys or configs change), the app/device must query every integrated external provider's live model-listing endpoint to actualize currently available models — never rely solely on hardcoded static lists.
+   - Always provide the **full, unfiltered list of available models** from each configured provider so the user can always choose any supported model (with graceful error diagnostics if a provider is unreachable or unconfigured).
 
 ---
 

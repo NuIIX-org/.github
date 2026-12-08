@@ -16,3 +16,5 @@ Read [`AGENTS.md`](../AGENTS.md) as the source of truth for project-specific arc
 4. **Standards & Quality Gates:**
    - Enforce strict static typing, repository formatting/linting rules, and docstrings/doc comments on public symbols.
    - Verify PR title follows Conventional Commits and references an Issue (`Closes #N` / `Refs #N`).
+5. **BYOK & External Provider Model Sync:**
+   - Where BYOK or external providers are used, verify pre-load/startup logic queries every integrated provider to actualize available models dynamically (no hardcoded-only catalogs) and exposes the full model list from each provider for user selection.
